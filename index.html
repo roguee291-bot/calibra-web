@@ -11,18 +11,20 @@
     <style>
         body { 
             font-family: 'Be Vietnam Pro', sans-serif; 
-            background-color: #f0f2f5; 
-            color: #333; 
+            background-color: #f4f7f6; 
+            color: #334155; 
         }
         
-        .modern-card { 
-            background: #ffffff; 
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            border: 1px solid #e2e8f0;
-            overflow: hidden;
+        /* Hiệu ứng kính mờ (Glassmorphism) cho khung */
+        .glass-panel { 
+            background: rgba(255, 255, 255, 0.9); 
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 10px -2px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.5);
         }
 
+        /* Ô nhập liệu */
         .custom-input { 
             background-color: #f8fafc; 
             border: 2px solid #e2e8f0; 
@@ -32,69 +34,99 @@
         }
         .custom-input:focus { 
             outline: none; 
-            border-color: #8b5cf6; 
+            border-color: #6366f1; /* Màu Indigo */
             background-color: #ffffff;
-            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1); 
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); 
         }
 
-        .toggle-checkbox:checked { right: 0; border-color: #8b5cf6; }
-        .toggle-checkbox:checked + .toggle-label { background-color: #8b5cf6; }
+        /* Toggle Switch */
+        .toggle-checkbox:checked { right: 0; border-color: #6366f1; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #6366f1; }
         
-        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #8b5cf6; border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; }
+        /* Hiệu ứng Loading */
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #6366f1; border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
+        /* Hiệu ứng xuất hiện mượt mà */
         .fade-in { animation: fadeIn 0.4s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Tùy chỉnh thanh cuộn cho bảng */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     </style>
 </head>
 <body class="min-h-screen pb-12">
 
     <!-- HEADER -->
-    <header class="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-500 text-white shadow-lg mb-8">
-        <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-3">
-                <!-- Logo CA -->
-                <div class="bg-white text-purple-700 font-black text-2xl px-3 py-1 rounded-lg italic shadow-inner">
+    <header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white shadow-xl mb-8 relative overflow-hidden">
+        <!-- Họa tiết nền -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 150%, #fff 0%, transparent 50%), radial-gradient(circle at 80% -50%, #fff 0%, transparent 50%);"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
+            <div class="flex items-center gap-4">
+                <div class="bg-white text-indigo-700 font-black text-2xl px-3 py-1.5 rounded-xl italic shadow-lg transform -rotate-3">
                     CA
                 </div>
                 <div>
-                    <!-- TÊN MỚI -->
-                    <h1 class="text-2xl font-black tracking-wider uppercase">CALIBRA ANALYTICS</h1>
-                    <p class="text-purple-100 text-sm font-medium tracking-wide">HỆ THỐNG PHÂN TÍCH DỮ LIỆU BÓNG ĐÁ</p>
+                    <h1 class="text-2xl font-black tracking-wider uppercase drop-shadow-md">CALIBRA ANALYTICS</h1>
+                    <p class="text-indigo-100 text-sm font-medium tracking-wide">HỆ THỐNG PHÂN TÍCH DỮ LIỆU BÓNG ĐÁ</p>
                 </div>
             </div>
-            <div class="flex gap-4 text-sm font-bold">
-                <span class="bg-white/20 px-4 py-2 rounded-full border border-white/30 backdrop-blur-sm cursor-pointer hover:bg-white/30 transition">HƯỚNG DẪN</span>
-                <span class="bg-white/20 px-4 py-2 rounded-full border border-white/30 backdrop-blur-sm cursor-pointer hover:bg-white/30 transition">LỊCH SỬ</span>
+            <div class="flex gap-3 text-sm font-bold">
+                <span class="bg-white/20 px-5 py-2.5 rounded-full border border-white/30 backdrop-blur-md cursor-pointer hover:bg-white/30 transition-all shadow-sm">HƯỚNG DẪN</span>
+                <span class="bg-white/20 px-5 py-2.5 rounded-full border border-white/30 backdrop-blur-md cursor-pointer hover:bg-white/30 transition-all shadow-sm">LỊCH SỬ</span>
             </div>
         </div>
     </header>
 
-    <div class="max-w-6xl mx-auto px-4">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
             
-            <!-- PHẦN 1: BẢNG NHẬP LIỆU (Cột trái - 4 phần) -->
+            <!-- PHẦN 1: BẢNG NHẬP LIỆU -->
             <div class="lg:col-span-4 space-y-6">
-                <div class="modern-card p-6 relative">
-                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-purple-500 to-blue-500"></div>
+                <div class="glass-panel p-6 md:p-8 relative">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-indigo-500 to-pink-500 rounded-t-3xl"></div>
                     
-                    <h2 class="text-lg font-black text-slate-800 mb-5 flex items-center gap-2">
-                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    <h2 class="text-lg font-black text-slate-800 mb-6 flex items-center gap-2 border-b border-slate-100 pb-3">
+                        <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
                         THÔNG SỐ ĐẦU VÀO
                     </h2>
                     
                     <div class="space-y-5">
+                        <!-- CHỌN GIẢI ĐẤU -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Giải Đấu</label>
+                            <select id="leagueSelect" class="w-full custom-input p-3 rounded-xl appearance-none bg-white cursor-pointer" onchange="updateTeams()">
+                                <option value="epl">Ngoại Hạng Anh (EPL)</option>
+                                <option value="laliga">La Liga (Tây Ban Nha)</option>
+                                <option value="ucl">Cúp C1 Châu Âu (UCL)</option>
+                            </select>
+                        </div>
+
+                        <!-- CHỌN ĐỘI BÓNG & LOGO -->
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Đội Nhà</label>
-                                <input type="text" id="homeTeam" class="w-full custom-input p-3 rounded-xl" value="Man City">
+                                <div class="relative">
+                                    <input type="text" id="homeTeam" list="homeTeamList" class="w-full custom-input p-3 pl-12 rounded-xl" placeholder="Chọn đội..." oninput="updateLogo('home')">
+                                    <datalist id="homeTeamList"></datalist>
+                                    <img id="homeLogo" src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Arsenal_FC.svg" alt="Logo" class="absolute left-2 top-1/2 transform -translate-y-1/2 w-7 h-7 object-contain">
+                                </div>
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Đội Khách</label>
-                                <input type="text" id="awayTeam" class="w-full custom-input p-3 rounded-xl" value="Arsenal">
+                                <div class="relative">
+                                    <input type="text" id="awayTeam" list="awayTeamList" class="w-full custom-input p-3 pl-12 rounded-xl" placeholder="Chọn đội..." oninput="updateLogo('away')">
+                                    <datalist id="awayTeamList"></datalist>
+                                    <img id="awayLogo" src="https://upload.wikimedia.org/wikipedia/commons/5/53/Manchester_City_FC_badge.svg" alt="Logo" class="absolute left-2 top-1/2 transform -translate-y-1/2 w-7 h-7 object-contain">
+                                </div>
                             </div>
                         </div>
 
+                        <!-- NHẬP xG -->
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">xG Đội Nhà</label>
@@ -106,6 +138,7 @@
                             </div>
                         </div>
 
+                        <!-- BỘ LỌC NGỮ CẢNH -->
                         <div class="mt-6 pt-5 border-t border-slate-100">
                             <label class="block text-xs font-black text-slate-800 mb-4 tracking-wider">BỘ LỌC NGỮ CẢNH</label>
                             
@@ -134,49 +167,56 @@
                             </div>
                         </div>
 
-                        <!-- Nút bấm -->
-                        <button onclick="runAnalysis()" id="analyzeBtn" class="w-full mt-6 bg-gradient-to-r from-green-400 to-emerald-500 hover:from-green-500 hover:to-emerald-600 text-white font-black text-lg py-4 px-4 rounded-xl transition-all duration-300 shadow-[0_10px_20px_-10px_rgba(16,185,129,0.7)] hover:shadow-[0_15px_25px_-10px_rgba(16,185,129,0.8)] transform hover:-translate-y-1">
+                        <!-- NÚT CHẠY -->
+                        <button onclick="runAnalysis()" id="analyzeBtn" class="w-full mt-6 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-lg py-4 px-4 rounded-xl transition-all duration-300 shadow-[0_10px_20px_-10px_rgba(16,185,129,0.7)] hover:shadow-[0_15px_25px_-10px_rgba(16,185,129,0.8)] transform hover:-translate-y-1">
                             CHẠY MÔ HÌNH
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- PHẦN 2: BẢNG KẾT QUẢ (Cột phải - 8 phần) -->
+            <!-- PHẦN 2: BẢNG KẾT QUẢ -->
             <div class="lg:col-span-8 flex flex-col">
-                <div class="modern-card p-6 md:p-8 flex-grow relative">
+                <div class="glass-panel p-6 md:p-8 flex-grow relative">
                     
-                    <div class="flex justify-between items-center mb-6">
+                    <div class="flex justify-between items-center mb-6 border-b border-slate-100 pb-3">
                         <h2 class="text-xl font-black text-slate-800 flex items-center gap-2">
                             <svg class="w-6 h-6 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
                             KẾT QUẢ PHÂN TÍCH
                         </h2>
-                        <span class="bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-full uppercase">Mô hình Poisson</span>
+                        <span class="bg-pink-100 text-pink-700 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm border border-pink-200">Mô hình Poisson</span>
                     </div>
                     
                     <!-- TRẠNG THÁI CHỜ -->
-                    <div id="emptyState" class="flex flex-col items-center justify-center h-64 text-slate-400 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50">
+                    <div id="emptyState" class="flex flex-col items-center justify-center h-72 text-slate-400 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
                         <svg class="w-16 h-16 mb-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-                        <p class="font-semibold text-lg">Chưa có dữ liệu</p>
-                        <p class="text-sm mt-1">Vui lòng nhập thông số và chạy mô hình.</p>
+                        <p class="font-semibold text-lg">Hệ thống đang chờ lệnh</p>
+                        <p class="text-sm mt-1">Vui lòng chọn thông số và nhấn "Chạy mô hình".</p>
                     </div>
 
-                    <!-- KHU VỰC HIỂN THỊ KẾT QUẢ -->
+                    <!-- KHU VỰC KẾT QUẢ -->
                     <div id="outputArea" class="hidden fade-in">
                         <!-- Tóm tắt trận đấu -->
-                        <div class="mb-6 p-5 bg-gradient-to-r from-slate-50 to-gray-50 rounded-2xl border border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 shadow-sm">
-                            <div class="text-center md:text-left">
-                                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Cặp đấu phân tích</p>
-                                <p id="matchTitle" class="text-2xl font-black text-slate-800"></p>
+                        <div class="mb-6 p-5 bg-gradient-to-r from-slate-50 to-gray-50 rounded-2xl border border-slate-200 flex flex-col md:flex-row justify-between items-center gap-6 shadow-sm">
+                            <div class="flex items-center gap-5">
+                                <div class="flex flex-col items-center">
+                                    <img id="summaryHomeLogo" src="" alt="Home" class="w-12 h-12 mb-1 object-contain">
+                                    <p id="summaryHomeName" class="text-sm font-bold text-slate-800 text-center w-24 truncate"></p>
+                                </div>
+                                <div class="text-2xl font-black text-slate-300">VS</div>
+                                <div class="flex flex-col items-center">
+                                    <img id="summaryAwayLogo" src="" alt="Away" class="w-12 h-12 mb-1 object-contain">
+                                    <p id="summaryAwayName" class="text-sm font-bold text-slate-800 text-center w-24 truncate"></p>
+                                </div>
                             </div>
                             <div class="flex gap-4">
-                                <div class="bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm text-center">
-                                    <p class="text-[10px] font-bold text-slate-400 uppercase">xG Gốc</p>
-                                    <p id="lambdaInitial" class="text-yellow-600 font-black text-xl"></p>
+                                <div class="bg-white px-5 py-3 rounded-xl border border-slate-200 shadow-sm text-center">
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">xG Gốc</p>
+                                    <p id="lambdaInitial" class="text-yellow-600 font-black text-2xl"></p>
                                 </div>
-                                <div class="bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm text-center">
-                                    <p class="text-[10px] font-bold text-slate-400 uppercase">xG (λ)</p>
-                                    <p id="lambdaAdjusted" class="text-emerald-600 font-black text-xl"></p>
+                                <div class="bg-white px-5 py-3 rounded-xl border border-slate-200 shadow-sm text-center">
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">xG (λ)</p>
+                                    <p id="lambdaAdjusted" class="text-emerald-600 font-black text-2xl"></p>
                                 </div>
                             </div>
                         </div>
@@ -197,8 +237,8 @@
                             </table>
                         </div>
 
-                        <!-- Khung Báo Cáo -->
-                        <div class="p-6 bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 rounded-2xl relative">
+                        <!-- Khung Báo Cáo AI -->
+                        <div class="p-6 bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 rounded-2xl relative shadow-inner">
                             <h3 class="text-indigo-800 text-sm font-black mb-3 flex items-center gap-2 uppercase tracking-wide">
                                 <svg class="w-5 h-5 text-indigo-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
                                 BÁO CÁO KỸ THUẬT TỪ THUẬT TOÁN
@@ -217,6 +257,79 @@
     </div>
 
     <script>
+        // --- DỮ LIỆU ĐỘI BÓNG & LOGO (Sử dụng link ảnh từ Wikipedia để đảm bảo chất lượng) ---
+        const leagueData = {
+            epl: [
+                { name: "Arsenal", logo: "https://upload.wikimedia.org/wikipedia/commons/e/eb/Arsenal_FC.svg" },
+                { name: "Manchester City", logo: "https://upload.wikimedia.org/wikipedia/commons/5/53/Manchester_City_FC_badge.svg" },
+                { name: "Manchester United", logo: "https://upload.wikimedia.org/wikipedia/commons/7/7a/Manchester_United_FC_crest.svg" },
+                { name: "Liverpool", logo: "https://upload.wikimedia.org/wikipedia/commons/0/0c/Liverpool_FC.svg" },
+                { name: "Chelsea", logo: "https://upload.wikimedia.org/wikipedia/commons/c/cc/Chelsea_FC.svg" },
+                { name: "Tottenham Hotspur", logo: "https://upload.wikimedia.org/wikipedia/commons/b/b4/Tottenham_Hotspur.svg" }
+            ],
+            laliga: [
+                { name: "Real Madrid", logo: "https://upload.wikimedia.org/wikipedia/commons/5/56/Real_Madrid_CF.svg" },
+                { name: "Barcelona", logo: "https://upload.wikimedia.org/wikipedia/commons/4/47/FC_Barcelona_%28crest%29.svg" },
+                { name: "Atletico Madrid", logo: "https://upload.wikimedia.org/wikipedia/commons/f/f4/Atletico_Madrid_2017_logo.svg" },
+                { name: "Sevilla", logo: "https://upload.wikimedia.org/wikipedia/commons/3/3b/Sevilla_FC_logo.svg" }
+            ],
+            ucl: [
+                { name: "Bayern Munich", logo: "https://upload.wikimedia.org/wikipedia/commons/1/1f/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg" },
+                { name: "PSG", logo: "https://upload.wikimedia.org/wikipedia/commons/a/a7/Paris_Saint-Germain_F.C..svg" },
+                { name: "Juventus", logo: "https://upload.wikimedia.org/wikipedia/commons/b/bc/Juventus_FC_2017_icon_%28black%29.svg" },
+                { name: "AC Milan", logo: "https://upload.wikimedia.org/wikipedia/commons/d/d0/AC_Milan_crest_%28white%29.svg" }
+            ]
+        };
+
+        // Khởi tạo danh sách khi tải trang
+        window.onload = () => {
+            updateTeams();
+            updateLogo('home');
+            updateLogo('away');
+        };
+
+        // Hàm cập nhật danh sách đội bóng khi đổi giải
+        function updateTeams() {
+            const league = document.getElementById('leagueSelect').value;
+            const teams = leagueData[league];
+            
+            const homeList = document.getElementById('homeTeamList');
+            const awayList = document.getElementById('awayTeamList');
+            homeList.innerHTML = '';
+            awayList.innerHTML = '';
+
+            teams.forEach(team => {
+                homeList.innerHTML += `<option value="${team.name}">`;
+                awayList.innerHTML += `<option value="${team.name}">`;
+            });
+
+            // Tự động điền đội đầu tiên của giải
+            document.getElementById('homeTeam').value = teams[0].name;
+            document.getElementById('awayTeam').value = teams[1].name;
+            
+            updateLogo('home');
+            updateLogo('away');
+        }
+
+        // Hàm cập nhật logo khi gõ/chọn tên đội
+        function updateLogo(position) {
+            const teamName = document.getElementById(position === 'home' ? 'homeTeam' : 'awayTeam').value;
+            const league = document.getElementById('leagueSelect').value;
+            const teams = leagueData[league];
+            
+            const foundTeam = teams.find(t => t.name.toLowerCase() === teamName.toLowerCase());
+            const logoImg = document.getElementById(position === 'home' ? 'homeLogo' : 'awayLogo');
+            
+            if (foundTeam) {
+                logoImg.src = foundTeam.logo;
+                logoImg.style.display = 'block';
+            } else {
+                // Nếu không tìm thấy, dùng logo mặc định hoặc ẩn đi
+                logoImg.src = "https://upload.wikimedia.org/wikipedia/commons/a/ac/Default-avatar.png"; 
+            }
+        }
+
+        // --- LOGIC TÍNH TOÁN (GIỮ NGUYÊN) ---
         function factorial(n) {
             if (n === 0 || n === 1) return 1;
             let result = 1;
@@ -231,7 +344,6 @@
         function calculateOverProbability(lambda, threshold) {
             let requiredGoals = Math.floor(threshold) + 1;
             if (threshold === 2.25 || threshold === 2.75) requiredGoals = 3;
-            
             let probUnderOrEqual = 0;
             for (let i = 0; i < requiredGoals; i++) {
                 probUnderOrEqual += poissonProbability(lambda, i);
@@ -252,7 +364,7 @@
             Kết quả tính toán từ phân phối Poisson:
             ${probResultText}
             
-            Nhiệm vụ: Viết một đoạn báo cáo kỹ thuật ngắn gọn (khoảng 3 câu). Phân tích khách quan dựa trên các con số trên để cho biết xu hướng tổng số bàn thắng (khả năng có nhiều hay ít bàn thắng).
+            Nhiệm vụ: Viết một đoạn báo cáo kỹ thuật ngắn gọn (khoảng 3 câu). Phân tích khách quan dựa trên các con số trên để cho biết xu hướng tổng số bàn thắng.
             Yêu cầu: 
             1. Tuyệt đối KHÔNG dùng từ ngữ cá độ.
             2. Văn phong khô khan, chuyên nghiệp, tập trung vào số liệu, không dùng từ "tôi", "AI".`;
@@ -263,7 +375,6 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ prompt: prompt })
                 });
-
                 const data = await response.json();
                 
                 if (data.text) {
@@ -272,7 +383,6 @@
                     aiOutputDiv.innerHTML = "<span class='text-red-500'>Lỗi: Không thể xuất dữ liệu.</span>";
                 }
             } catch (error) {
-                console.error(error);
                 aiOutputDiv.innerHTML = "<span class='text-red-500'>Lỗi kết nối đến hệ thống lõi.</span>";
             } finally {
                 aiLoadingDiv.classList.add('hidden');
@@ -287,6 +397,12 @@
             const xgHome = parseFloat(document.getElementById('xgHome').value) || 0;
             const xgAway = parseFloat(document.getElementById('xgAway').value) || 0;
             
+            // Cập nhật Logo lên Bảng kết quả
+            document.getElementById('summaryHomeLogo').src = document.getElementById('homeLogo').src;
+            document.getElementById('summaryAwayLogo').src = document.getElementById('awayLogo').src;
+            document.getElementById('summaryHomeName').innerText = homeTeam;
+            document.getElementById('summaryAwayName').innerText = awayTeam;
+
             let lambda = xgHome + xgAway;
             const initialLambda = lambda;
 
@@ -316,7 +432,6 @@
 
             results.sort((a, b) => b.p_cal - a.p_cal);
 
-            document.getElementById('matchTitle').innerText = `${homeTeam} vs ${awayTeam}`;
             document.getElementById('lambdaInitial').innerText = initialLambda.toFixed(2);
             document.getElementById('lambdaAdjusted').innerText = lambda.toFixed(2);
 
@@ -325,9 +440,9 @@
             results.forEach((res, index) => {
                 const rowBg = index % 2 === 0 ? 'bg-white' : 'bg-slate-50';
                 tbody.innerHTML += `
-                    <tr class="${rowBg} hover:bg-purple-50 transition-colors duration-150">
+                    <tr class="${rowBg} hover:bg-indigo-50/50 transition-colors duration-150">
                         <td class="px-6 py-4 text-slate-800 font-black text-base">Mốc ${res.threshold}</td>
-                        <td class="px-6 py-4 text-purple-600 font-black text-lg text-center">${res.p_cal}%</td>
+                        <td class="px-6 py-4 text-indigo-600 font-black text-lg text-center">${res.p_cal}%</td>
                         <td class="px-6 py-4 text-center">${res.badge}</td>
                     </tr>
                 `;
@@ -335,6 +450,7 @@
 
             document.getElementById('emptyState').classList.add('hidden');
             document.getElementById('outputArea').classList.remove('hidden');
+            document.getElementById('outputArea').classList.add('fade-in');
 
             getModelReport(homeTeam, awayTeam, xgHome, xgAway, probResultTextForAI);
         }
