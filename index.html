@@ -13,14 +13,16 @@
         .match-row:hover { background-color: #f8fafc; transform: translateX(5px); cursor: pointer; }
         .custom-input { background-color: #f8fafc; border: 2px solid #e2e8f0; color: #1e293b; transition: all 0.2s ease; font-weight: 700; }
         .custom-input:focus { outline: none; border-color: #8b5cf6; background-color: #ffffff; box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1); }
-        .toggle-checkbox:checked { right: 0; border-color: #8b5cf6; }
-        .toggle-checkbox:checked + .toggle-label { background-color: #8b5cf6; }
         .loader { border: 4px solid #f3f3f3; border-top: 4px solid #8b5cf6; border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .fade-in { animation: fadeIn 0.4s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-        /* Xóa viền mũi tên mặc định của select */
         select { appearance: none; -webkit-appearance: none; -moz-appearance: none; }
+        
+        /* Tooltip CSS */
+        .tooltip { position: relative; display: inline-block; cursor: help; border-bottom: 1px dotted #64748b; }
+        .tooltip .tooltiptext { visibility: hidden; width: 200px; background-color: #1e293b; color: #fff; text-align: center; border-radius: 6px; padding: 8px; position: absolute; z-index: 1; bottom: 125%; left: 50%; margin-left: -100px; font-size: 11px; opacity: 0; transition: opacity 0.3s; font-weight: normal;}
+        .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
     </style>
 </head>
 <body class="min-h-screen pb-12">
@@ -44,68 +46,20 @@
 
     <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
         
-        <!-- CỘT TRÁI: DANH SÁCH TRẬN ĐẤU (GIỐNG FCO) -->
+        <!-- CỘT TRÁI: DANH SÁCH TRẬN ĐẤU NỔI BẬT -->
         <div class="lg:col-span-7">
             <div class="glass-panel p-5">
                 <div class="flex justify-between items-center mb-4">
-                    <h2 class="text-lg font-black text-slate-800">TRẬN ĐẤU NỔI BẬT</h2>
-                    <select id="leagueSelect" class="custom-input text-sm px-3 py-1.5 rounded-lg border" onchange="renderMatchList()">
-                        <option value="epl">Ngoại Hạng Anh</option>
-                        <option value="laliga">La Liga</option>
-                        <option value="seriea">Serie A</option>
-                    </select>
+                    <h2 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                        TRẬN ĐẤU TỐI NAY
+                        <span class="bg-red-100 text-red-600 text-[10px] px-2 py-0.5 rounded animate-pulse">HOT</span>
+                    </h2>
+                    <span class="text-xs font-bold text-slate-400">Click vào trận để phân tích</span>
                 </div>
 
-                <!-- Danh sách các trận đấu (Sẽ được JS đổ vào) -->
-                <div id="matchListContainer" class="space-y-1">
-                    <!-- Match Row Template -->
-                    <div class="match-row flex items-center justify-between p-3 rounded-xl bg-white border border-slate-100" onclick="loadMatch('Arsenal', 'Manchester City')">
-                        <div class="flex items-center gap-3 w-1/3">
-                            <img src="https://media.api-sports.io/football/teams/42.png" class="w-8 h-8 object-contain">
-                            <span class="font-black text-slate-700">ARS</span>
-                        </div>
-                        <div class="flex items-center justify-center gap-2 w-1/3 text-sm font-bold">
-                            <span class="bg-slate-100 px-3 py-1 rounded-full text-slate-600">32%</span>
-                            <span class="text-slate-400">Hòa</span>
-                            <span class="bg-slate-100 px-3 py-1 rounded-full text-slate-600">25%</span>
-                        </div>
-                        <div class="flex items-center justify-end gap-3 w-1/3">
-                            <span class="font-black text-slate-700">MCI</span>
-                            <img src="https://media.api-sports.io/football/teams/50.png" class="w-8 h-8 object-contain">
-                        </div>
-                    </div>
-                    
-                    <div class="match-row flex items-center justify-between p-3 rounded-xl bg-white border border-slate-100" onclick="loadMatch('Real Madrid', 'Barcelona')">
-                        <div class="flex items-center gap-3 w-1/3">
-                            <img src="https://media.api-sports.io/football/teams/541.png" class="w-8 h-8 object-contain">
-                            <span class="font-black text-slate-700">RMA</span>
-                        </div>
-                        <div class="flex items-center justify-center gap-2 w-1/3 text-sm font-bold">
-                            <span class="bg-slate-100 px-3 py-1 rounded-full text-slate-600">45%</span>
-                            <span class="text-slate-400">Hòa</span>
-                            <span class="bg-slate-100 px-3 py-1 rounded-full text-slate-600">30%</span>
-                        </div>
-                        <div class="flex items-center justify-end gap-3 w-1/3">
-                            <span class="font-black text-slate-700">BAR</span>
-                            <img src="https://media.api-sports.io/football/teams/529.png" class="w-8 h-8 object-contain">
-                        </div>
-                    </div>
-
-                    <div class="match-row flex items-center justify-between p-3 rounded-xl bg-white border border-slate-100" onclick="loadMatch('Inter Milan', 'AC Milan')">
-                        <div class="flex items-center gap-3 w-1/3">
-                            <img src="https://media.api-sports.io/football/teams/505.png" class="w-8 h-8 object-contain">
-                            <span class="font-black text-slate-700">INT</span>
-                        </div>
-                        <div class="flex items-center justify-center gap-2 w-1/3 text-sm font-bold">
-                            <span class="bg-slate-100 px-3 py-1 rounded-full text-slate-600">40%</span>
-                            <span class="text-slate-400">Hòa</span>
-                            <span class="bg-slate-100 px-3 py-1 rounded-full text-slate-600">28%</span>
-                        </div>
-                        <div class="flex items-center justify-end gap-3 w-1/3">
-                            <span class="font-black text-slate-700">MIL</span>
-                            <img src="https://media.api-sports.io/football/teams/489.png" class="w-8 h-8 object-contain">
-                        </div>
-                    </div>
+                <!-- Danh sách các trận đấu -->
+                <div id="matchListContainer" class="space-y-2">
+                    <!-- Render bằng JS -->
                 </div>
             </div>
         </div>
@@ -121,6 +75,30 @@
                 </h2>
                 
                 <div class="space-y-4">
+                    <!-- CHỌN GIẢI ĐẤU -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Giải Đấu</label>
+                        <div class="relative">
+                            <select id="leagueSelect" class="w-full custom-input p-2.5 pr-8 rounded-lg text-sm cursor-pointer" onchange="updateTeams()">
+                                <optgroup label="Giải Vô Địch Quốc Gia">
+                                    <option value="epl">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Ngoại Hạng Anh (EPL)</option>
+                                    <option value="laliga">🇪🇸 La Liga (Tây Ban Nha)</option>
+                                    <option value="seriea">🇮🇹 Serie A (Ý)</option>
+                                    <option value="bundesliga">🇩🇪 Bundesliga (Đức)</option>
+                                    <option value="ligue1">🇫🇷 Ligue 1 (Pháp)</option>
+                                </optgroup>
+                                <optgroup label="Cúp Châu Âu">
+                                    <option value="ucl">🇪🇺 Cúp C1 (Champions League)</option>
+                                    <option value="uel">🏆 Cúp C2 (Europa League)</option>
+                                    <option value="uecl">🥉 Cúp C3 (Conference League)</option>
+                                </optgroup>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-bold text-slate-500 mb-1">Đội Nhà</label>
@@ -132,16 +110,16 @@
                         </div>
                     </div>
 
-                    <!-- PREVIEW LOGO (Hiển thị to rõ) -->
+                    <!-- PREVIEW LOGO -->
                     <div class="flex justify-center items-center gap-6 py-2 bg-slate-50 rounded-xl border border-slate-100">
                         <div class="flex flex-col items-center">
                             <img id="previewHomeLogo" src="" class="w-12 h-12 object-contain mb-1">
-                            <span id="previewHomeName" class="text-xs font-bold text-slate-700"></span>
+                            <span id="previewHomeName" class="text-xs font-bold text-slate-700 text-center w-20 truncate"></span>
                         </div>
                         <span class="text-lg font-black text-slate-300">VS</span>
                         <div class="flex flex-col items-center">
                             <img id="previewAwayLogo" src="" class="w-12 h-12 object-contain mb-1">
-                            <span id="previewAwayName" class="text-xs font-bold text-slate-700"></span>
+                            <span id="previewAwayName" class="text-xs font-bold text-slate-700 text-center w-20 truncate"></span>
                         </div>
                     </div>
 
@@ -159,13 +137,14 @@
                     <div class="mt-4 pt-4 border-t border-slate-100">
                         <label class="block text-xs font-black text-slate-800 mb-3">BỘ LỌC NGỮ CẢNH</label>
                         <div class="flex justify-between text-xs font-semibold text-slate-600 gap-2">
-                            <label class="flex items-center gap-1.5 cursor-pointer">
+                            <label class="flex items-center gap-1.5 cursor-pointer" title="Giảm 10% xG do mưa/tuyết">
                                 <input type="checkbox" id="weather" class="w-4 h-4 rounded text-indigo-600"> Thời tiết xấu
                             </label>
-                            <label class="flex items-center gap-1.5 cursor-pointer">
-                                <input type="checkbox" id="cup" class="w-4 h-4 rounded text-indigo-600"> Cúp
+                            <label class="flex items-center gap-1.5 cursor-pointer tooltip">
+                                <input type="checkbox" id="cup" class="w-4 h-4 rounded text-indigo-600"> Tính chất Cúp
+                                <span class="tooltiptext">Trận đấu loại trực tiếp (C1, C2, C3). Các đội thường đá thận trọng, đề cao phòng ngự nên ít bàn thắng hơn. (Giảm 10% xG)</span>
                             </label>
-                            <label class="flex items-center gap-1.5 cursor-pointer">
+                            <label class="flex items-center gap-1.5 cursor-pointer" title="Giảm 15% xG do đội hình dự bị">
                                 <input type="checkbox" id="rotation" class="w-4 h-4 rounded text-indigo-600"> Xoay tua
                             </label>
                         </div>
@@ -200,10 +179,8 @@
                         </div>
                     </div>
 
-                    <div class="space-y-2">
-                        <div id="resultBody" class="space-y-2">
-                            <!-- Data -->
-                        </div>
+                    <div id="resultBody" class="space-y-2">
+                        <!-- Data -->
                     </div>
 
                     <div class="mt-4 p-4 bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 rounded-xl">
@@ -222,39 +199,113 @@
     </div>
 
     <script>
-        // DỮ LIỆU ĐỘI BÓNG SỬ DỤNG API-SPORTS CDN (Logo siêu nét, không bao giờ lỗi)
+        // KHO DỮ LIỆU ĐỘI BÓNG (Đã bổ sung các giải C2, C3, Đức, Pháp...)
         const leagueData = {
             epl: [
-                { name: "Arsenal", short: "ARS", id: 42 },
-                { name: "Manchester City", short: "MCI", id: 50 },
-                { name: "Manchester United", short: "MUN", id: 33 },
-                { name: "Liverpool", short: "LIV", id: 40 },
-                { name: "Chelsea", short: "CHE", id: 49 },
-                { name: "Tottenham", short: "TOT", id: 47 }
+                { name: "Arsenal", id: 42 }, { name: "Manchester City", id: 50 },
+                { name: "Manchester United", id: 33 }, { name: "Liverpool", id: 40 },
+                { name: "Chelsea", id: 49 }, { name: "Tottenham", id: 47 }
             ],
             laliga: [
-                { name: "Real Madrid", short: "RMA", id: 541 },
-                { name: "Barcelona", short: "BAR", id: 529 },
-                { name: "Atletico Madrid", short: "ATM", id: 530 },
-                { name: "Sevilla", short: "SEV", id: 536 }
+                { name: "Real Madrid", id: 541 }, { name: "Barcelona", id: 529 },
+                { name: "Atletico Madrid", id: 530 }, { name: "Girona", id: 547 }
             ],
             seriea: [
-                { name: "Inter Milan", short: "INT", id: 505 },
-                { name: "AC Milan", short: "MIL", id: 489 },
-                { name: "Juventus", short: "JUV", id: 496 },
-                { name: "Napoli", short: "NAP", id: 492 }
+                { name: "Inter Milan", id: 505 }, { name: "AC Milan", id: 489 },
+                { name: "Juventus", id: 496 }, { name: "AS Roma", id: 497 }
+            ],
+            bundesliga: [
+                { name: "Bayern Munich", id: 157 }, { name: "Borussia Dortmund", id: 165 },
+                { name: "Bayer Leverkusen", id: 168 }, { name: "RB Leipzig", id: 173 }
+            ],
+            ligue1: [
+                { name: "PSG", id: 85 }, { name: "Marseille", id: 81 },
+                { name: "Lyon", id: 80 }, { name: "Monaco", id: 91 }
+            ],
+            ucl: [
+                { name: "Real Madrid", id: 541 }, { name: "Manchester City", id: 50 },
+                { name: "Bayern Munich", id: 157 }, { name: "PSG", id: 85 }, { name: "Arsenal", id: 42 }
+            ],
+            uel: [
+                { name: "AS Roma", id: 497 }, { name: "Bayer Leverkusen", id: 168 },
+                { name: "Liverpool", id: 40 }, { name: "West Ham", id: 48 }, { name: "Atalanta", id: 499 }
+            ],
+            uecl: [
+                { name: "Aston Villa", id: 66 }, { name: "Fiorentina", id: 502 },
+                { name: "Fenerbahce", id: 611 }, { name: "Ajax", id: 194 }
             ]
         };
 
-        // Hàm lấy link logo
+        // DANH SÁCH CÁC TRẬN ĐẤU NỔI BẬT (Giả lập lịch thi đấu tối nay)
+        const featuredMatches = [
+            { league: 'epl', home: 'Arsenal', away: 'Manchester City', time: '20:00' },
+            { league: 'laliga', home: 'Real Madrid', away: 'Barcelona', time: '22:00' },
+            { league: 'uel', home: 'AS Roma', away: 'Bayer Leverkusen', time: '23:00' }, // Cúp C2
+            { league: 'uecl', home: 'Aston Villa', away: 'Fiorentina', time: '23:00' },  // Cúp C3
+            { league: 'seriea', home: 'Inter Milan', away: 'Juventus', time: '01:45' }
+        ];
+
         function getLogo(id) {
             return `https://media.api-sports.io/football/teams/${id}.png`;
         }
 
-        // Khởi tạo Dropdown và Preview
-        window.onload = () => {
-            updateTeams();
-        };
+        // Hàm render danh sách trận đấu nổi bật
+        function renderFeaturedMatches() {
+            const container = document.getElementById('matchListContainer');
+            container.innerHTML = '';
+
+            featuredMatches.forEach((match, index) => {
+                const homeTeam = leagueData[match.league].find(t => t.name === match.home);
+                const awayTeam = leagueData[match.league].find(t => t.name === match.away);
+                
+                // Lấy tên giải đấu để hiển thị
+                let leagueName = "";
+                if(match.league === 'epl') leagueName = "EPL";
+                if(match.league === 'laliga') leagueName = "La Liga";
+                if(match.league === 'seriea') leagueName = "Serie A";
+                if(match.league === 'uel') leagueName = "Cúp C2";
+                if(match.league === 'uecl') leagueName = "Cúp C3";
+
+                container.innerHTML += `
+                    <div class="match-row flex items-center justify-between p-3 rounded-xl bg-white border border-slate-100" onclick="selectFeaturedMatch(${index})">
+                        <div class="w-16 text-xs font-bold text-slate-400">
+                            ${match.time} <br><span class="text-[9px] uppercase text-indigo-500">${leagueName}</span>
+                        </div>
+                        <div class="flex items-center gap-3 w-1/3 justify-end">
+                            <span class="font-black text-slate-700 text-sm">${homeTeam.name}</span>
+                            <img src="${getLogo(homeTeam.id)}" class="w-7 h-7 object-contain">
+                        </div>
+                        <div class="flex flex-col items-center justify-center px-2">
+                            <span class="text-xs font-black text-slate-400 bg-slate-100 px-2 py-0.5 rounded">VS</span>
+                        </div>
+                        <div class="flex items-center gap-3 w-1/3 justify-start">
+                            <img src="${getLogo(awayTeam.id)}" class="w-7 h-7 object-contain">
+                            <span class="font-black text-slate-700 text-sm">${awayTeam.name}</span>
+                        </div>
+                        <div class="w-8 text-right text-slate-300 hover:text-indigo-500">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Khi click vào trận nổi bật
+        function selectFeaturedMatch(index) {
+            const match = featuredMatches[index];
+            
+            // Set giải đấu
+            document.getElementById('leagueSelect').value = match.league;
+            updateTeams(); // Load lại danh sách đội của giải đó
+            
+            // Set đội
+            document.getElementById('homeTeam').value = match.home;
+            document.getElementById('awayTeam').value = match.away;
+            updatePreview(); // Cập nhật logo
+            
+            // Hiệu ứng cuộn nhẹ
+            document.getElementById('homeTeam').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
 
         function updateTeams() {
             const league = document.getElementById('leagueSelect').value;
@@ -275,11 +326,9 @@
                 homeSelect.selectedIndex = 0;
                 awaySelect.selectedIndex = 1;
             }
-            
             updatePreview();
         }
 
-        // Hàm cập nhật Logo to ở giữa
         function updatePreview() {
             const league = document.getElementById('leagueSelect').value;
             const teams = leagueData[league];
@@ -300,28 +349,7 @@
             }
         }
 
-        // Hàm Click vào danh sách trận đấu FCO để tự động điền
-        function loadMatch(home, away) {
-            // Tự động chọn giải đấu tương ứng (đơn giản hóa)
-            if(home === "Arsenal" || home === "Manchester City") {
-                document.getElementById('leagueSelect').value = 'epl';
-            } else if (home === "Real Madrid") {
-                document.getElementById('leagueSelect').value = 'laliga';
-            } else if (home === "Inter Milan") {
-                document.getElementById('leagueSelect').value = 'seriea';
-            }
-            
-            updateTeams();
-            
-            document.getElementById('homeTeam').value = home;
-            document.getElementById('awayTeam').value = away;
-            updatePreview();
-            
-            // Cuộn xuống form nhập liệu
-            document.getElementById('homeTeam').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        // LOGIC TOÁN HỌC (Giữ nguyên)
+        // LOGIC TOÁN HỌC & AI
         function factorial(n) {
             if (n === 0 || n === 1) return 1;
             let result = 1;
@@ -388,7 +416,7 @@
             const initialLambda = lambda;
 
             if (document.getElementById('weather').checked) lambda *= 0.90;
-            if (document.getElementById('cup').checked) lambda *= 0.90;
+            if (document.getElementById('cup').checked) lambda *= 0.90; // Tính chất cúp giảm 10%
             if (document.getElementById('rotation').checked) lambda *= 0.85;
 
             const thresholds = [2.25, 2.5, 2.75, 3.0];
@@ -418,7 +446,7 @@
 
             const tbody = document.getElementById('resultBody');
             tbody.innerHTML = '';
-            results.forEach((res, index) => {
+            results.forEach((res) => {
                 tbody.innerHTML += `
                     <div class="flex justify-between items-center p-2.5 bg-white border border-slate-100 rounded-lg shadow-sm">
                         <span class="text-xs font-bold text-slate-600">Mốc ${res.threshold}</span>
@@ -434,6 +462,12 @@
 
             getModelReport(homeTeam, awayTeam, xgHome, xgAway, probResultTextForAI);
         }
+
+        // Khởi chạy khi load trang
+        window.onload = () => {
+            renderFeaturedMatches();
+            updateTeams();
+        };
     </script>
 </body>
 </html>
