@@ -8,7 +8,7 @@ export default async function handler(req, res) {
     // Lấy API Key từ biến môi trường (sẽ cài đặt ở Bước 2)
     const apiKey = process.env.GEMINI_API_KEY; 
     
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${apiKey}`;
 
     try {
         const response = await fetch(apiUrl, {
