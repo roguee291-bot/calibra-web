@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALIBRA ANALYTICS | Hệ Thống Phân Tích Dữ Liệu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Be Vietnam Pro', sans-serif; 
+            background-color: #f0f2f5; 
+            color: #333; 
+        }
+        
+        .modern-card { 
+            background: #ffffff; 
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        .custom-input { 
+            background-color: #f8fafc; 
+            border: 2px solid #e2e8f0; 
+            color: #1e293b; 
+            transition: all 0.2s ease;
+            font-weight: 700;
+        }
+        .custom-input:focus { 
+            outline: none; 
+            border-color: #8b5cf6; 
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1); 
+        }
+
+        .toggle-checkbox:checked { right: 0; border-color: #8b5cf6; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #8b5cf6; }
+        
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #8b5cf6; border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+    <!-- HEADER -->
+    <header class="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-500 text-white shadow-lg mb-8">
+        <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <!-- Logo CA -->
+                <div class="bg-white text-purple-700 font-black text-2xl px-3 py-1 rounded-lg italic shadow-inner">
+                    CA
+                </div>
+                <div>
+                    <!-- TÊN MỚI -->
+                    <h1 class="text-2xl font-black tracking-wider uppercase">CALIBRA ANALYTICS</h1>
+                    <p class="text-purple-100 text-sm font-medium tracking-wide">HỆ THỐNG PHÂN TÍCH DỮ LIỆU BÓNG ĐÁ</p>
+                </div>
+            </div>
+            <div class="flex gap-4 text-sm font-bold">
+                <span class="bg-white/20 px-4 py-2 rounded-full border border-white/30 backdrop-blur-sm cursor-pointer hover:bg-white/30 transition">HƯỚNG DẪN</span>
+                <span class="bg-white/20 px-4 py-2 rounded-full border border-white/30 backdrop-blur-sm cursor-pointer hover:bg-white/30 transition">LỊCH SỬ</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- PHẦN 1: BẢNG NHẬP LIỆU (Cột trái - 4 phần) -->
+            <div class="lg:col-span-4 space-y-6">
+                <div class="modern-card p-6 relative">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-purple-500 to-blue-500"></div>
+                    
+                    <h2 class="text-lg font-black text-slate-800 mb-5 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        THÔNG SỐ ĐẦU VÀO
+                    </h2>
+                    
+                    <div class="space-y-5">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Đội Nhà</label>
+                                <input type="text" id="homeTeam" class="w-full custom-input p-3 rounded-xl" value="Man City">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Đội Khách</label>
+                                <input type="text" id="awayTeam" class="w-full custom-input p-3 rounded-xl" value="Arsenal">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">xG Đội Nhà</label>
+                                <input type="number" id="xgHome" class="w-full custom-input p-3 rounded-xl text-lg text-center" value="1.8" step="0.1">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">xG Đội Khách</label>
+                                <input type="number" id="xgAway" class="w-full custom-input p-3 rounded-xl text-lg text-center" value="1.2" step="0.1">
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-slate-100">
+                            <label class="block text-xs font-black text-slate-800 mb-4 tracking-wider">BỘ LỌC NGỮ CẢNH</label>
+                            
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-sm font-semibold text-slate-600">Thời tiết xấu <span class="text-red-500 text-xs ml-1">(-10%)</span></span>
+                                <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                                    <input type="checkbox" id="weather" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-slate-300"/>
+                                    <label for="weather" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 cursor-pointer transition-colors duration-300"></label>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-sm font-semibold text-slate-600">Tính chất Cúp <span class="text-red-500 text-xs ml-1">(-10%)</span></span>
+                                <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                                    <input type="checkbox" id="cup" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-slate-300"/>
+                                    <label for="cup" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 cursor-pointer transition-colors duration-300"></label>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-sm font-semibold text-slate-600">Xoay tua đội hình <span class="text-red-500 text-xs ml-1">(-15%)</span></span>
+                                <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                                    <input type="checkbox" id="rotation" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-slate-300"/>
+                                    <label for="rotation" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 cursor-pointer transition-colors duration-300"></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nút bấm -->
+                        <button onclick="runAnalysis()" id="analyzeBtn" class="w-full mt-6 bg-gradient-to-r from-green-400 to-emerald-500 hover:from-green-500 hover:to-emerald-600 text-white font-black text-lg py-4 px-4 rounded-xl transition-all duration-300 shadow-[0_10px_20px_-10px_rgba(16,185,129,0.7)] hover:shadow-[0_15px_25px_-10px_rgba(16,185,129,0.8)] transform hover:-translate-y-1">
+                            CHẠY MÔ HÌNH
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHẦN 2: BẢNG KẾT QUẢ (Cột phải - 8 phần) -->
+            <div class="lg:col-span-8 flex flex-col">
+                <div class="modern-card p-6 md:p-8 flex-grow relative">
+                    
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-black text-slate-800 flex items-center gap-2">
+                            <svg class="w-6 h-6 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                            KẾT QUẢ PHÂN TÍCH
+                        </h2>
+                        <span class="bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-full uppercase">Mô hình Poisson</span>
+                    </div>
+                    
+                    <!-- TRẠNG THÁI CHỜ -->
+                    <div id="emptyState" class="flex flex-col items-center justify-center h-64 text-slate-400 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50">
+                        <svg class="w-16 h-16 mb-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        <p class="font-semibold text-lg">Chưa có dữ liệu</p>
+                        <p class="text-sm mt-1">Vui lòng nhập thông số và chạy mô hình.</p>
+                    </div>
+
+                    <!-- KHU VỰC HIỂN THỊ KẾT QUẢ -->
+                    <div id="outputArea" class="hidden fade-in">
+                        <!-- Tóm tắt trận đấu -->
+                        <div class="mb-6 p-5 bg-gradient-to-r from-slate-50 to-gray-50 rounded-2xl border border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 shadow-sm">
+                            <div class="text-center md:text-left">
+                                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Cặp đấu phân tích</p>
+                                <p id="matchTitle" class="text-2xl font-black text-slate-800"></p>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm text-center">
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase">xG Gốc</p>
+                                    <p id="lambdaInitial" class="text-yellow-600 font-black text-xl"></p>
+                                </div>
+                                <div class="bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm text-center">
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase">xG (λ)</p>
+                                    <p id="lambdaAdjusted" class="text-emerald-600 font-black text-xl"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng kết quả -->
+                        <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm mb-6">
+                            <table class="w-full text-left text-sm">
+                                <thead class="text-xs text-slate-500 bg-slate-100 uppercase tracking-wider">
+                                    <tr>
+                                        <th class="px-6 py-4 font-black">Mốc Bàn Thắng</th>
+                                        <th class="px-6 py-4 font-black text-center">Xác suất (P_cal)</th>
+                                        <th class="px-6 py-4 font-black text-center">Đánh giá</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="resultBody" class="divide-y divide-slate-100 bg-white">
+                                    <!-- Data -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Khung Báo Cáo -->
+                        <div class="p-6 bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 rounded-2xl relative">
+                            <h3 class="text-indigo-800 text-sm font-black mb-3 flex items-center gap-2 uppercase tracking-wide">
+                                <svg class="w-5 h-5 text-indigo-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                                BÁO CÁO KỸ THUẬT TỪ THUẬT TOÁN
+                            </h3>
+                            <div id="aiLoading" class="hidden items-center gap-3 text-indigo-600 font-semibold text-sm py-2">
+                                <div class="loader"></div> Đang trích xuất dữ liệu...
+                            </div>
+                            <div id="aiOutput" class="text-slate-700 text-[15px] leading-relaxed hidden font-medium"></div>
+                        </div>
+
+                        <p class="text-[11px] text-slate-400 mt-4 text-center font-medium">* Hệ thống phân tích định lượng chỉ cung cấp số liệu tham khảo, không cổ vũ cá cược.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function factorial(n) {
+            if (n === 0 || n === 1) return 1;
+            let result = 1;
+            for (let i = 2; i <= n; i++) result *= i;
+            return result;
+        }
+
+        function poissonProbability(lambda, k) {
+            return (Math.pow(lambda, k) * Math.exp(-lambda)) / factorial(k);
+        }
+
+        function calculateOverProbability(lambda, threshold) {
+            let requiredGoals = Math.floor(threshold) + 1;
+            if (threshold === 2.25 || threshold === 2.75) requiredGoals = 3;
+            
+            let probUnderOrEqual = 0;
+            for (let i = 0; i < requiredGoals; i++) {
+                probUnderOrEqual += poissonProbability(lambda, i);
+            }
+            return 1 - probUnderOrEqual;
+        }
+
+        async function getModelReport(homeTeam, awayTeam, xgHome, xgAway, probResultText) {
+            const aiOutputDiv = document.getElementById('aiOutput');
+            const aiLoadingDiv = document.getElementById('aiLoading');
+            
+            aiOutputDiv.classList.add('hidden');
+            aiLoadingDiv.classList.remove('hidden');
+            aiLoadingDiv.classList.add('flex');
+
+            const prompt = `Bạn là một hệ thống xuất dữ liệu phân tích bóng đá định lượng. 
+            Dữ liệu trận đấu: ${homeTeam} (xG: ${xgHome}) vs ${awayTeam} (xG: ${xgAway}).
+            Kết quả tính toán từ phân phối Poisson:
+            ${probResultText}
+            
+            Nhiệm vụ: Viết một đoạn báo cáo kỹ thuật ngắn gọn (khoảng 3 câu). Phân tích khách quan dựa trên các con số trên để cho biết xu hướng tổng số bàn thắng (khả năng có nhiều hay ít bàn thắng).
+            Yêu cầu: 
+            1. Tuyệt đối KHÔNG dùng từ ngữ cá độ.
+            2. Văn phong khô khan, chuyên nghiệp, tập trung vào số liệu, không dùng từ "tôi", "AI".`;
+
+            try {
+                const response = await fetch('/api/gemini', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: prompt })
+                });
+
+                const data = await response.json();
+                
+                if (data.text) {
+                    aiOutputDiv.innerHTML = data.text.replace(/\n/g, '<br>');
+                } else {
+                    aiOutputDiv.innerHTML = "<span class='text-red-500'>Lỗi: Không thể xuất dữ liệu.</span>";
+                }
+            } catch (error) {
+                console.error(error);
+                aiOutputDiv.innerHTML = "<span class='text-red-500'>Lỗi kết nối đến hệ thống lõi.</span>";
+            } finally {
+                aiLoadingDiv.classList.add('hidden');
+                aiLoadingDiv.classList.remove('flex');
+                aiOutputDiv.classList.remove('hidden');
+            }
+        }
+
+        function runAnalysis() {
+            const homeTeam = document.getElementById('homeTeam').value || "Đội Nhà";
+            const awayTeam = document.getElementById('awayTeam').value || "Đội Khách";
+            const xgHome = parseFloat(document.getElementById('xgHome').value) || 0;
+            const xgAway = parseFloat(document.getElementById('xgAway').value) || 0;
+            
+            let lambda = xgHome + xgAway;
+            const initialLambda = lambda;
+
+            if (document.getElementById('weather').checked) lambda *= 0.90;
+            if (document.getElementById('cup').checked) lambda *= 0.90;
+            if (document.getElementById('rotation').checked) lambda *= 0.85;
+
+            const thresholds = [2.25, 2.5, 2.75, 3.0];
+            let results = [];
+            let probResultTextForAI = "";
+
+            thresholds.forEach(threshold => {
+                const p_cal = calculateOverProbability(lambda, threshold) * 100;
+                
+                let statusBadge = "";
+                if (p_cal >= 55) {
+                    statusBadge = `<span class="bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg text-xs font-black">TỐT</span>`;
+                } else if (p_cal >= 45) {
+                    statusBadge = `<span class="bg-amber-100 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-lg text-xs font-black">TRUNG BÌNH</span>`;
+                } else {
+                    statusBadge = `<span class="bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-black">THẤP</span>`;
+                }
+
+                results.push({ threshold: threshold, p_cal: p_cal.toFixed(2), badge: statusBadge });
+                probResultTextForAI += `- Mốc ${threshold} bàn: Xác suất ${p_cal.toFixed(2)}%.\n`;
+            });
+
+            results.sort((a, b) => b.p_cal - a.p_cal);
+
+            document.getElementById('matchTitle').innerText = `${homeTeam} vs ${awayTeam}`;
+            document.getElementById('lambdaInitial').innerText = initialLambda.toFixed(2);
+            document.getElementById('lambdaAdjusted').innerText = lambda.toFixed(2);
+
+            const tbody = document.getElementById('resultBody');
+            tbody.innerHTML = '';
+            results.forEach((res, index) => {
+                const rowBg = index % 2 === 0 ? 'bg-white' : 'bg-slate-50';
+                tbody.innerHTML += `
+                    <tr class="${rowBg} hover:bg-purple-50 transition-colors duration-150">
+                        <td class="px-6 py-4 text-slate-800 font-black text-base">Mốc ${res.threshold}</td>
+                        <td class="px-6 py-4 text-purple-600 font-black text-lg text-center">${res.p_cal}%</td>
+                        <td class="px-6 py-4 text-center">${res.badge}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('outputArea').classList.remove('hidden');
+
+            getModelReport(homeTeam, awayTeam, xgHome, xgAway, probResultTextForAI);
+        }
+    </script>
+</body>
+</html>
