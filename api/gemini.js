@@ -11,7 +11,8 @@ export default async function handler(req, res) {
     }
 
     // Danh sách các model ưu tiên (thử từ mới đến cũ để đảm bảo luôn chạy được)
-    const models = ["gemini-1.5-flash-latest", "gemini-1.5-flash", "gemini-1.5-pro"];
+ 
+    const models = ["gemini-3.8-flash", "gemini-3.5-flash"];
     let lastError = "";
 
     for (const model of models) {
